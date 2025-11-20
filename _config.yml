@@ -1,0 +1,37 @@
+title: JMA Blog
+description: Software engineering notes, project write-ups, and interview references.
+url: https://joealfa.github.io/
+baseurl: "/blog"
+author: joey
+
+# Allow posts dated today (handles timezone differences with GitHub Pages)
+future: true
+
+# Plugins
+plugins:
+  - jekyll-feed
+
+# Build settings
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  hard_wrap: false
+  auto_ids: true
+  footnote_nr: 1
+  entity_output: as_char
+  toc_levels: 1..6
+  smart_quotes: lsquo,rsquo,ldquo,rdquo
+permalink: /:year/:month/:day/:title/
+
+# Collections
+collections:
+  posts:
+    output: true
+
+# Exclude files
+exclude:
+  - Gemfile
+  - Gemfile.lock
+
+highlighter: rouge

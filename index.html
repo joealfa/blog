@@ -1,0 +1,34 @@
+---
+layout: default
+---
+
+<div class="layout-blog">
+  <header class="blog-hero">
+    <p class="eyebrow">{{ site.author }}</p>
+    <h1 class="page-title">{{ site.title }}</h1>
+    <p class="hero-dek">{{ site.description }}</p>
+    <p class="hero-stat">{{ site.posts.size }} posts</p>
+  </header>
+
+  {% include archive_nav.html %}
+
+  <section class="blog-content" aria-label="Posts">
+    <p class="filter-empty" hidden>No posts use that tag.</p>
+    {% assign years = site.posts | group_by_exp: 'post', 'post.date | date: "%Y"' %}
+    {% for year in years %}
+    <h2 id="year-{{ year.name }}" class="year-heading">{{ year.name }}</h2>
+    {% assign months = year.items | group_by_exp: 'post', 'post.date | date: "%Y-%m"' %}
+    {% for month in months %}
+      {% assign month_anchor = month.name | replace: '-', '' %}
+      {% assign month_label = month.items[0].date | date: '%B' %}
+      <h3 id="month-{{ month_anchor }}" class="month-heading">{{ month_label }}</h3>
+      <div class="posts-grid">
+        {% for post in month.items %}
+          {% include post_card.html %}
+        {% endfor %}
+      </div>
+    {% endfor %}
+    {% endfor %}
+  </section>
+</div>
+<script src="{{ '/assets/js/blog.js' | relative_url }}"></script>

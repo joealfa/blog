@@ -1,0 +1,74 @@
+{% assign is_lead = false %}
+{% if post.url == site.posts.first.url %}
+  {% assign is_lead = true %}
+{% endif %}
+<article
+  class="post-card{% if is_lead %} lead-post{% endif %}"
+  data-tags="{% for t in post.tags %}{% unless t == '' or t == nil %}{{ t | downcase | replace: ' ', '-' }} {% endunless %}{% endfor %}"
+>
+  {% if post.image %}
+  <a
+    class="post-card-image"
+    href="{{ post.url | relative_url }}"
+    tabindex="-1"
+    aria-hidden="true"
+  >
+    <img
+      src="{{ post.image | relative_url }}"
+      alt=""
+      loading="lazy"
+      onerror="this.parentElement.remove()"
+    />
+  </a>
+  {% endif %}
+  <div class="post-card-body">
+    <p class="post-card-meta">
+      {% if is_lead %}<span class="kicker">Latest</span>{% endif %}
+      <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%b %d, %Y' }}</time>
+      <span aria-hidden="true">·</span>
+      <span>{% include reading_time.html content=post.content %}</span>
+      {% if post.categories and post.categories.size > 0 %}
+      <span aria-hidden="true">·</span>
+      <span class="post-card-cat">{{ post.categories | first }}</span>
+      {% endif %}
+    </p>
+    {% if is_lead %}
+    <h2 class="post-card-title">
+      <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+    </h2>
+    {% else %}
+    <h3 class="post-card-title">
+      <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+    </h3>
+    {% endif %}
+    <p class="post-card-excerpt">
+      {% if is_lead %}
+        {{ post.excerpt | strip_html | truncate: 280 }}
+      {% else %}
+        {{ post.excerpt | strip_html | truncate: 150 }}
+      {% endif %}
+    </p>
+    {% if post.tags and post.tags.size > 0 %}
+    <ul class="post-tags">
+      {% for tag in post.tags %}
+        {% unless tag == '' or tag == nil %}
+        {% assign tag_slug = tag | downcase | replace: ' ', '-' %}
+        <li>
+          <a
+            class="tag-pill"
+            href="{{ '/' | relative_url }}?tag={{ tag_slug }}"
+            data-tag="{{ tag_slug }}"
+          >{{ tag }}</a>
+        </li>
+        {% endunless %}
+      {% endfor %}
+    </ul>
+    {% endif %}
+    <a class="post-card-read" href="{{ post.url | relative_url }}">
+      Read post
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </div>
+</article>

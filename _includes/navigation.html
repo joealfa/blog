@@ -1,0 +1,58 @@
+<div class="nav-bar container">
+  <a class="brand" href="{{ '/' | relative_url }}">
+    <span class="brand-mark" aria-hidden="true">J</span>
+    <span class="brand-name">{{ site.title | default: "Blog" }}</span>
+  </a>
+
+  <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+    <ul class="nav-list">
+      {% for item in site.data.navigation %}
+      <li>
+        <a
+          href="{{ item.link | relative_url }}"
+          {% if page.url == item.link %}
+          aria-current="page"
+          {% endif %}
+        >{{ item.name }}</a>
+      </li>
+      {% endfor %}
+      <li><a href="{{ '/feed.xml' | relative_url }}">RSS</a></li>
+      <li>
+        <a href="https://github.com/joealfa" rel="noopener noreferrer" target="_blank">GitHub</a>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="header-tools">
+    <button
+      id="theme-toggle"
+      class="icon-button theme-toggle"
+      type="button"
+      aria-label="Toggle color theme"
+      aria-pressed="false"
+    >
+      <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z"/>
+      </svg>
+      <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.5-1.5M17.6 6.4l1.5-1.5"/>
+      </svg>
+    </button>
+    <button
+      id="nav-toggle"
+      class="icon-button nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="primary-nav"
+      aria-label="Open menu"
+    >
+      <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/>
+      </svg>
+      <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
+      </svg>
+    </button>
+  </div>
+</div>
